@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>observice</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --top: #ffdcc8;
+            --bottom: #2d112a;
+            --orange: #e06b2d;
+            --text: #f6efe9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bottom);
+            color: var(--text);
+            cursor: none;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background:
+                linear-gradient(to bottom, var(--top), rgba(255, 220, 200, 0.3) 30%, rgba(45, 17, 42, 0.6)),
+                url("./assets/firewatch.jpg") center / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        /* LOGO */
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 2px;
+        }
+
+        .logo .ob {
+            color: var(--orange);
+        }
+
+        /* ===== SEÇÕES ===== */
+        .section {
+            padding: 120px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .content {
+            max-width: 720px;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* SERVIÇOS */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--orange);
+            margin-bottom: 15px;
+        }
+
+        /* FORM */
+        form {
+            margin-top: 40px;
+            display: grid;
+            gap: 16px;
+        }
+
+        input,
+        button {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-family: inherit;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        button {
+            background: var(--orange);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ===== LANTERNA ===== */
+        .cursor {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+            z-index: 100;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(255, 230, 200, 1) 0%,
+                    rgba(255, 190, 140, 0.8) 35%,
+                    rgba(255, 140, 80, 0.4) 55%,
+                    rgba(0, 0, 0, 0) 70%);
+            box-shadow:
+                0 0 30px rgba(255, 170, 90, 0.6),
+                0 0 200px rgba(224, 107, 45, 0.5);
+        }
+
+        /* ===== ESCURIDÃO COM BLUR ===== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            backdrop-filter: blur(6px) brightness(0.6);
+            -webkit-backdrop-filter: blur(6px) brightness(0.6);
+
+            -webkit-mask-image: radial-gradient(circle 260px at var(--x, 50%) var(--y, 50%),
+                    transparent 0%,
+                    transparent 190px,
+                    black 260px);
+
+            mask-image: radial-gradient(circle 260px at var(--x, 50%) var(--y, 50%),
+                    transparent 0%,
+                    transparent 190px,
+                    black 260px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <div class="logo">
+                <span class="ob">ob</span>service
+            </div>
+            <p>Observe antes que a noite observe você.</p>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section">
+        <div class="content">
+            <h2>Sobre Nós</h2>
+            <p>
+                A observice atua na vigilância de torres e áreas estratégicas,
+                garantindo visão constante em ambientes de risco.
+            </p>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section">
+        <div class="content">
+            <h2>Serviços</h2>
+
+            <div class="services">
+                <div class="card">
+                    <i class="fa-solid fa-tower-observation"></i>
+                    <p>Vigia de torre</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-binoculars"></i>
+                    <p>Observação contínua</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-eye"></i>
+                    <p>Monitoramento visual</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section">
+        <div class="content">
+            <h2>Inscreva-se</h2>
+            <form>
+                <input type="text" placeholder="Nome">
+                <input type="email" placeholder="Email">
+                <button type="button">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- LANTERNA -->
+    <div class="cursor" id="cursor"></div>
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        const cursor = document.getElementById("cursor");
+        const overlay = document.getElementById("overlay");
+
+        document.addEventListener("mousemove", e => {
+            const x = e.clientX;
+            const y = e.clientY;
+            cursor.style.left = x + "px";
+            cursor.style.top = y + "px";
+            overlay.style.setProperty("--x", x + "px");
+            overlay.style.setProperty("--y", y + "px");
+        });
+    </script>
+
+</body>
+
+</html>
